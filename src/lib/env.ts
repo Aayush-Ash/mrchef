@@ -33,18 +33,21 @@ export const env = {
   get aiProvider(): ProviderName {
     return provider(process.env.AI_PROVIDER, 'gemini') ?? 'gemini';
   },
-  /** Used only when set. Never chosen implicitly. */
+  /** Uses explicit AI_FALLBACK_PROVIDER, or falls back to nemotron automatically when NVIDIA_API_KEY is set. */
   get aiFallbackProvider(): ProviderName | null {
-    return provider(process.env.AI_FALLBACK_PROVIDER, null);
+    const raw = process.env.AI_FALLBACK_PROVIDER;
+    if (raw !== undefined && raw.trim() !== '') return provider(raw, null);
+    if (this.aiProvider === 'gemini' && this.nvidiaKey) return 'nemotron';
+    return null;
   },
   get geminiKey() {
     return (process.env.GEMINI_API_KEY ?? '').trim();
   },
   get geminiModels() {
-    return list(process.env.GEMINI_MODELS, 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.5-flash');
+    return list(process.env.GEMINI_MODELS, 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite');
   },
   get geminiVisionModels() {
-    return list(process.env.GEMINI_VISION_MODELS, process.env.GEMINI_MODELS || 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite,gemini-3.5-flash');
+    return list(process.env.GEMINI_VISION_MODELS, process.env.GEMINI_MODELS || 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite');
   },
   get geminiImageModels() {
     return list(process.env.GEMINI_IMAGE_MODELS, 'gemini-3.1-flash-image');

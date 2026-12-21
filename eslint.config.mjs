@@ -5,6 +5,14 @@ import nextTs from "eslint-config-next/typescript";
 const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
+  {
+    rules: {
+      // Apostrophes in JSX text render fine; escaping them all hurts readability.
+      "react/no-unescaped-entities": "off",
+      // Dish photos are remote, generated, or data: URLs from the camera; next/image adds nothing there.
+      "@next/next/no-img-element": "off",
+    },
+  },
   // Override default ignores of eslint-config-next.
   globalIgnores([
     // Default ignores of eslint-config-next:

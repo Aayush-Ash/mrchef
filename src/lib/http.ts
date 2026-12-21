@@ -52,7 +52,7 @@ export function errorResponse(err: unknown): NextResponse {
   }
   if (err instanceof ProviderError) {
     console.error(`[ai:${err.provider}]`, err.status, err.message);
-    const busy = err.status === 429;
+    const busy = err.status === 429 || err.status === 503;
     return NextResponse.json(
       { success: false, error: busy ? 'The AI service is busy right now. Please try again in a minute.' : "The AI service didn't answer. Please try again." },
       { status: busy ? 503 : 502 },

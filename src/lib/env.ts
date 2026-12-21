@@ -38,7 +38,7 @@ export const env = {
     return provider(process.env.AI_FALLBACK_PROVIDER, null);
   },
   get geminiKey() {
-    return process.env.GEMINI_API_KEY ?? '';
+    return (process.env.GEMINI_API_KEY ?? '').trim();
   },
   get geminiModels() {
     return list(process.env.GEMINI_MODELS, 'gemini-3.8-flash,gemini-3.5-flash-lite');
@@ -50,7 +50,7 @@ export const env = {
     return list(process.env.GEMINI_IMAGE_MODELS, 'gemini-3.1-flash-image');
   },
   get nvidiaKey() {
-    return process.env.NVIDIA_API_KEY ?? '';
+    return (process.env.NVIDIA_API_KEY ?? '').trim();
   },
   get nvidiaBaseUrl() {
     return (process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1').replace(/\/$/, '');
@@ -72,12 +72,12 @@ export const env = {
 
   // Nutrition data
   get usdaKey() {
-    return process.env.USDA_API_KEY ?? '';
+    return (process.env.USDA_API_KEY ?? '').trim();
   },
 
   // Auth / sessions
   get sessionSecret() {
-    return process.env.SESSION_SECRET ?? '';
+    return (process.env.SESSION_SECRET ?? '').trim();
   },
   get allowGuestSessions() {
     return process.env.ALLOW_GUEST_SESSIONS !== 'false';
@@ -85,16 +85,19 @@ export const env = {
 
   // Storage
   get supabaseUrl() {
-    return process.env.SUPABASE_URL ?? '';
+    return (process.env.SUPABASE_URL ?? '').trim().replace(/\/$/, '');
   },
   get supabaseServiceKey() {
-    return process.env.SUPABASE_SERVICE_ROLE_KEY ?? '';
+    return (process.env.SUPABASE_SERVICE_ROLE_KEY ?? '').trim();
   },
   get supabaseAnonKey() {
-    return process.env.SUPABASE_ANON_KEY ?? '';
+    return (process.env.SUPABASE_ANON_KEY ?? '').trim();
   },
   get dataStore(): 'json' | 'supabase' {
-    return process.env.DATA_STORE === 'supabase' ? 'supabase' : 'json';
+    const explicit = (process.env.DATA_STORE ?? '').trim().toLowerCase();
+    if (explicit === 'supabase') return 'supabase';
+    if (explicit === 'json') return 'json';
+    return this.supabaseUrl && this.supabaseServiceKey ? 'supabase' : 'json';
   },
   get dataDir() {
     return process.env.DATA_DIR || '.data';

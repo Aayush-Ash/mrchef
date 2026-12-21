@@ -1,5 +1,6 @@
 import 'server-only';
 import { env } from '@/lib/env';
+import { unavailable } from '@/lib/errors';
 import { serviceClient, userClient } from '@/lib/supabase';
 import type { SessionUser } from '@/types/user';
 import { JsonStore } from './json-store';
@@ -21,6 +22,9 @@ export function getStore(user?: SessionUser & { accessToken?: string }): Store {
   if (env.dataStore === 'supabase') {
     if (user?.kind === 'supabase' && user.accessToken) return new SupabaseStore(userClient(user.accessToken));
     return new SupabaseStore(serviceClient());
+  }
+  if (process.env.VERCEL) {
+    throw unavailable('Storage is not configured for Vercel. Set DATA_STORE=supabase, SUPABASE_URL, and SUPABASE_SERVICE_ROLE_KEY in Vercel and redeploy.');
   }
   return new JsonStore(env.dataDir);
 }

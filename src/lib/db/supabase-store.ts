@@ -4,9 +4,17 @@
  */
 import 'server-only';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { unavailable } from '@/lib/errors';
 import type { ListOptions, Row, Store, Table, Where } from './types';
 
 const fail = (table: string, op: string, message: string): never => {
+  console.error(`[supabase] ${op} on ${table} failed: ${message}`);
+  if (/does not exist|could not find the table|schema cache/i.test(message)) {
+    throw unavailable(`Database table "${table}" is missing in Supabase. Run supabase/migrations/0001_init.sql in the Supabase SQL Editor.`);
+  }
+  if (/invalid api key|jwt|permission denied|unauthorized/i.test(message)) {
+    throw unavailable('Supabase authentication failed. Check SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY in Vercel and redeploy.');
+  }
   throw new Error(`Supabase ${op} on ${table} failed: ${message}`);
 };
 

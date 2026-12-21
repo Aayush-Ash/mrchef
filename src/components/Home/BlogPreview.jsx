@@ -12,8 +12,9 @@ export default function BlogPreview() {
           <Link key={post.slug} to={`/blog/${post.slug}`} className="group flex flex-col gap-3">
             <img
               src={post.coverImage}
-              alt=""
+              alt={post.title}
               loading="lazy"
+              decoding="async"
               className="aspect-video w-full rounded-xl border border-cream-300 object-cover"
             />
             <span className="w-fit rounded-full bg-cream-200 px-2.5 py-0.5 text-[11px] font-semibold text-ink-soft">

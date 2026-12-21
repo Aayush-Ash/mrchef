@@ -146,7 +146,15 @@ body {
 
 input:focus,
 input:focus-visible {
-  outline: none !important;
-  box-shadow: none !important;
-  border: none !important;
+  outline: none;
+}
+
+input:focus-visible {
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--color-olive) 40%, transparent);
+}
+
+/* Keep search bars clean where the parent wrapper renders the focus ring */
+label.focus-within\:border-olive > input:focus-visible,
+div[class*="focus-within:border-olive"] > input:focus-visible {
+  box-shadow: none;
 }

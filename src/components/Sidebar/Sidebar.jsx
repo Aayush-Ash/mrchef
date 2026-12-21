@@ -28,7 +28,7 @@ export default function Sidebar({ onNavigate }) {
       </div>
 
       {/* Scrollable middle: nav + recent recipes */}
-      <nav className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-4">
+      <nav aria-label="Sidebar navigation" className="min-h-0 flex-1 space-y-6 overflow-y-auto px-4 pb-4">
         <ul className="space-y-1">
           {sidebarLinks.map((link) => (
             <li key={link.label}>

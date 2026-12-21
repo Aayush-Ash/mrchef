@@ -35,7 +35,7 @@ export default function History() {
   }, [load]);
 
   return (
-    <div className="p-8 max-w-7xl mx-auto">
+    <div className="mx-auto max-w-7xl p-5 sm:p-8">
       <h1 className="text-3xl font-bold mb-6 text-olive-dark">Your Recipe History</h1>
       {error && (
         <div className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-100 bg-rose-50 px-4 py-3 text-sm text-rose-600">

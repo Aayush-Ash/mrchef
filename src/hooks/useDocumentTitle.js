@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-const SITE_NAME = "RecipeAI";
+const SITE_NAME = "LeanMenu";
 
 export default function useDocumentTitle(title) {
   useEffect(() => {

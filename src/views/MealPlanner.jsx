@@ -130,7 +130,7 @@ export default function MealPlanner() {
   }, [plans]);
 
   return (
-    <div className="mx-auto max-w-5xl p-8">
+    <div className="mx-auto max-w-5xl p-5 sm:p-8">
       <h1 className="mb-1 font-serif text-3xl font-bold text-ink">Meal Planner</h1>
       <p className="mb-6 text-sm text-ink-muted">
         Line up your saved recipes against the days ahead so cooking never feels last-minute.
@@ -149,8 +149,9 @@ export default function MealPlanner() {
         ) : (
           <form onSubmit={handleAdd} className="flex flex-col gap-4 md:flex-row md:items-end">
             <div className="flex-1">
-              <label className="mb-1 block text-sm font-medium text-ink-soft">Date</label>
+              <label htmlFor="plan-date" className="mb-1 block text-sm font-medium text-ink-soft">Date</label>
               <input
+                id="plan-date"
                 type="date"
                 value={newPlan.plan_date}
                 onChange={(e) => setNewPlan({ ...newPlan, plan_date: e.target.value })}
@@ -159,8 +160,9 @@ export default function MealPlanner() {
               />
             </div>
             <div className="flex-1">
-              <label className="mb-1 block text-sm font-medium text-ink-soft">Meal Type</label>
+              <label htmlFor="plan-meal-type" className="mb-1 block text-sm font-medium text-ink-soft">Meal Type</label>
               <select
+                id="plan-meal-type"
                 value={newPlan.meal_type}
                 onChange={(e) => setNewPlan({ ...newPlan, meal_type: e.target.value })}
                 className="w-full rounded-xl border border-cream-300 bg-cream p-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-olive-soft"
@@ -171,8 +173,9 @@ export default function MealPlanner() {
               </select>
             </div>
             <div className="flex-[2]">
-              <label className="mb-1 block text-sm font-medium text-ink-soft">Recipe (from Saved)</label>
+              <label htmlFor="plan-recipe" className="mb-1 block text-sm font-medium text-ink-soft">Recipe (from Saved)</label>
               <select
+                id="plan-recipe"
                 value={newPlan.recipe_id}
                 onChange={(e) => setNewPlan({ ...newPlan, recipe_id: e.target.value })}
                 className="w-full rounded-xl border border-cream-300 bg-cream p-2.5 text-ink focus:outline-none focus:ring-2 focus:ring-olive-soft"
@@ -275,6 +278,8 @@ export default function MealPlanner() {
                           <img
                             src={getRecipeImage(recipe)}
                             alt={recipe.dish_name}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover"
                           />
                         </button>
@@ -293,8 +298,10 @@ export default function MealPlanner() {
                       </div>
 
                       <button
+                        type="button"
                         onClick={() => handleRemove(plan.id)}
-                        className="p-2 text-red-400 transition-colors hover:text-red-600"
+                        className="p-2 text-red-500 transition-colors hover:text-red-700"
+                        aria-label={`Remove ${recipe?.dish_name || 'meal'} from planner`}
                         title="Remove from planner"
                       >
                         <Trash2 size={18} />

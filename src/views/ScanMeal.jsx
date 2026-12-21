@@ -397,6 +397,8 @@ export default function ScanMeal() {
             <div className="mx-auto mt-4 flex max-w-md gap-2">
               <input
                 autoFocus
+                aria-label="Dish name"
+                maxLength={120}
                 value={dishName}
                 onChange={(e) => setDishName(e.target.value)}
                 placeholder="e.g. Chicken biryani"

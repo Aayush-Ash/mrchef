@@ -11,7 +11,7 @@ export const blogPosts = [
     excerpt:
       "You don't need a new diet to eat better — you need five smarter ingredients already sitting near the ones you use today.",
     category: "Healthy Swaps",
-    author: "The RecipeAI Team",
+    author: "The LeanMenu Team",
     readTime: "4 min read",
     coverImage:
       "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=1200&auto=format&fit=crop",
@@ -28,7 +28,7 @@ export const blogPosts = [
       { type: "h2", text: "5. Salt at the end, not throughout" },
       { type: "p", text: "Seasoning in layers throughout cooking adds up fast. Cook mostly unsalted, taste at the very end, and season only to what the dish actually needs — you'll often use half of what a recipe calls for." },
       { type: "quote", text: "Healthier cooking isn't a different cuisine. It's the same recipe, with five better decisions inside it." },
-      { type: "p", text: "This is exactly the logic RecipeAI runs on every dish you generate — it keeps what makes a recipe recognisably itself, and only swaps what actually needs to change." },
+      { type: "p", text: "This is exactly the logic LeanMenu runs on every dish you generate — it keeps what makes a recipe recognisably itself, and only swaps what actually needs to change." },
     ],
   },
   {
@@ -37,7 +37,7 @@ export const blogPosts = [
     excerpt:
       "You don't need six meal-prepped chicken breasts a week to hit a high-protein goal. Here's what actually adds up.",
     category: "Nutrition",
-    author: "The RecipeAI Team",
+    author: "The LeanMenu Team",
     readTime: "5 min read",
     coverImage:
       "https://images.unsplash.com/photo-1512058564366-18510be2db19?w=1200&auto=format&fit=crop",
@@ -52,7 +52,7 @@ export const blogPosts = [
       { type: "h2", text: "What a realistic day can look like" },
       { type: "p", text: "Greek yogurt with chia seeds at breakfast, a lentil or chickpea-based lunch, a protein-forward snack like roasted edamame or a boiled egg, and a dinner built around tofu, paneer, fish, or a modest portion of meat if you eat it. No single meal has to carry the whole day's target." },
       { type: "quote", text: "The best protein plan is the one you don't have to think about by day four." },
-      { type: "p", text: "When you use RecipeAI's \"High Protein\" goal, it's doing exactly this kind of arithmetic in the background — distributing protein across the ingredients that make sense for the dish you asked for, instead of just adding more chicken to everything." },
+      { type: "p", text: "When you use LeanMenu's \"High Protein\" goal, it's doing exactly this kind of arithmetic in the background — distributing protein across the ingredients that make sense for the dish you asked for, instead of just adding more chicken to everything." },
     ],
   },
   {
@@ -61,7 +61,7 @@ export const blogPosts = [
     excerpt:
       "Everyone talks about protein. Almost nobody talks about fibre — even though most people fall well short of it every single day.",
     category: "Nutrition",
-    author: "The RecipeAI Team",
+    author: "The LeanMenu Team",
     readTime: "4 min read",
     coverImage:
       "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=1200&auto=format&fit=crop",
@@ -76,7 +76,7 @@ export const blogPosts = [
       { type: "h2", text: "Go slow if you're starting from a low base" },
       { type: "p", text: "Jumping from very low to very high fibre intake overnight can cause bloating. Increase gradually over a couple of weeks and drink enough water alongside it — fibre needs water to do its job properly." },
       { type: "quote", text: "If protein builds the meal, fibre is what makes the meal actually work for your body." },
-      { type: "p", text: "This is exactly why RecipeAI shows a fibre count on every generated recipe, not just calories and protein — it's the number most people should be watching but never see." },
+      { type: "p", text: "This is exactly why LeanMenu shows a fibre count on every generated recipe, not just calories and protein — it's the number most people should be watching but never see." },
     ],
   },
   {
@@ -85,7 +85,7 @@ export const blogPosts = [
     excerpt:
       "Millets fed civilizations for thousands of years before rice and wheat took over. Here's why they're worth putting back on your plate.",
     category: "Superfoods",
-    author: "The RecipeAI Team",
+    author: "The LeanMenu Team",
     readTime: "5 min read",
     coverImage:
       "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=1200&auto=format&fit=crop",
@@ -100,7 +100,7 @@ export const blogPosts = [
       { type: "h2", text: "Easing them into your week" },
       { type: "p", text: "You don't need to replace rice entirely on day one. Start by swapping it in one meal a week — a millet upma for breakfast, or a millet pulao instead of the usual rice on a weeknight — and build from there." },
       { type: "quote", text: "Millets aren't a trend. They're what most of the world was eating before rice became the default." },
-      { type: "p", text: "Curious what a millet-based recipe looks like for you specifically? RecipeAI's \"Cook With Superfoods\" flow builds a full recipe around whichever millet — or combination of superfoods — you choose." },
+      { type: "p", text: "Curious what a millet-based recipe looks like for you specifically? LeanMenu's \"Cook With Superfoods\" flow builds a full recipe around whichever millet — or combination of superfoods — you choose." },
     ],
   },
   {
@@ -109,7 +109,7 @@ export const blogPosts = [
     excerpt:
       "Healthy food gets a bad reputation because so much of it is under-seasoned. Flavour and health were never actually at odds.",
     category: "Cooking Tips",
-    author: "The RecipeAI Team",
+    author: "The LeanMenu Team",
     readTime: "4 min read",
     coverImage:
       "https://images.unsplash.com/photo-1600335895229-6e75511892c8?w=1200&auto=format&fit=crop",
@@ -124,7 +124,7 @@ export const blogPosts = [
       { type: "h2", text: "Texture is flavour too" },
       { type: "p", text: "A dish that's uniformly soft reads as bland even if it's well seasoned. A scattering of roasted seeds, crushed peanuts, or a few crispy curry leaves gives your mouth something to react to, and that contrast does a surprising amount of the flavour work." },
       { type: "quote", text: "Nobody has ever called a well-made tadka boring." },
-      { type: "p", text: "This is the difference RecipeAI is designed to protect — every healthier recipe it generates keeps the technique and seasoning logic that made the original dish good, and only changes what needed to change." },
+      { type: "p", text: "This is the difference LeanMenu is designed to protect — every healthier recipe it generates keeps the technique and seasoning logic that made the original dish good, and only changes what needed to change." },
     ],
   },
   {
@@ -133,7 +133,7 @@ export const blogPosts = [
     excerpt:
       "Most meal-prep advice assumes you have three free hours every Sunday. Here's a version that survives an actual busy week.",
     category: "Cooking Tips",
-    author: "The RecipeAI Team",
+    author: "The LeanMenu Team",
     readTime: "5 min read",
     coverImage:
       "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=1200&auto=format&fit=crop",
@@ -148,7 +148,7 @@ export const blogPosts = [
       { type: "h2", text: "Give yourself a \"no-prep\" backup meal" },
       { type: "p", text: "Keep one extremely low-effort, always-available option on hand — eggs and toast, a can of beans over rice, yogurt with fruit and nuts — for the week your prep genuinely doesn't happen. The goal is consistency over months, not a perfect single week." },
       { type: "quote", text: "The best meal-prep system is the one flexible enough to survive a bad week." },
-      { type: "p", text: "Short on ideas for what to prep this week? Tell RecipeAI what's already in your kitchen and it'll build a healthier recipe around it — no grocery run required." },
+      { type: "p", text: "Short on ideas for what to prep this week? Tell LeanMenu what's already in your kitchen and it'll build a healthier recipe around it — no grocery run required." },
     ],
   },
 ];

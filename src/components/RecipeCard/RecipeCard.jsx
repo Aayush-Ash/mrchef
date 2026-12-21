@@ -104,8 +104,11 @@ export default function RecipeCard({
         </div>
 
         <motion.button
+          type="button"
           whileTap={{ scale: 0.85 }}
           onClick={onSave}
+          aria-label={saved ? `Remove ${title} from saved recipes` : `Save ${title}`}
+          aria-pressed={saved}
           title={saved ? "Remove bookmark" : "Bookmark recipe"}
           className={`flex h-7 w-7 items-center justify-center rounded-full transition-colors ${
             saved
@@ -135,7 +138,7 @@ export default function RecipeCard({
       >
         <img
           src={image}
-          alt={title}
+          alt={[title, subtitle].filter(Boolean).join(" ")}
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : "auto"}
           decoding="async"

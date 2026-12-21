@@ -31,11 +31,13 @@ export default function IngredientsStep({ ingredients, setIngredients }) {
       <div className="flex h-[60px] items-center gap-3 rounded-full border border-cream-300 bg-cream-100 px-6 shadow-sm focus-within:border-olive focus-within:ring-2 focus-within:ring-olive-soft">
         <input
           autoFocus
+          aria-label="Add an ingredient"
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={handleKeyDown}
+          maxLength={60}
           placeholder="e.g. Paneer, Spinach, Brown rice..."
-          className="flex-1 bg-transparent outline-none ring-0 text-ink"
+          className="flex-1 bg-transparent outline-none focus-visible:outline-none ring-0 text-ink"
         />
         <button
           type="button"

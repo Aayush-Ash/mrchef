@@ -9,7 +9,7 @@ import { AiRecipeSchema, describeIssues, RECIPE_JSON_SCHEMA } from '@/modules/re
 import { verifyRecipe } from '@/modules/recipes/recipe.verify';
 import { mergeConstraints } from '@/modules/users/profile.service';
 
-export const maxDuration = 600;
+export const maxDuration = 300;
 
 const Body = z.object({
   providers: z.array(z.enum(['gemini', 'nemotron'])).default(['gemini', 'nemotron']),

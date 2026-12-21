@@ -103,6 +103,7 @@ export default function Profile() {
 
       <Card title="Name" hint="Optional. Shown in the sidebar.">
         <input
+          aria-label="Display name"
           value={form.display_name ?? ''}
           onChange={(e) => setForm({ ...form, display_name: e.target.value })}
           maxLength={60}
@@ -195,6 +196,7 @@ export default function Profile() {
 
       <Card title="Household size" hint="How many people you usually cook for.">
         <input
+          aria-label="Household size"
           type="number"
           min={1}
           max={20}
@@ -257,6 +259,7 @@ function AddRow({ value, onChange, onAdd, placeholder, label }: { value: string;
       className="mt-4 flex max-w-md gap-2"
     >
       <input
+        aria-label={placeholder}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         maxLength={60}

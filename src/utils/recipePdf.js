@@ -593,7 +593,7 @@ export async function downloadRecipePdf({
     stroke(C.cream300, 0.6);
     pdf.line(M, H - 40, W - M, H - 40);
     font('bold', 8, C.olive);
-    text('RecipeAI', M, H - 31);
+    text('LeanMenu', M, H - 31);
     font('normal', 8, C.inkMuted);
     text(`Page ${p} of ${pages}`, W - M, H - 31, { align: 'right' });
     if (p > 1) {

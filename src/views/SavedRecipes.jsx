@@ -46,7 +46,7 @@ export default function SavedRecipes() {
   };
 
   return (
-    <div className="mx-auto max-w-7xl p-8">
+    <div className="mx-auto max-w-7xl p-5 sm:p-8">
       <h1 className="mb-1 font-serif text-3xl font-bold text-ink">Saved Recipes</h1>
       <p className="mb-6 text-sm text-ink-muted">
         Every recipe you've bookmarked, ready whenever you want to cook it again.

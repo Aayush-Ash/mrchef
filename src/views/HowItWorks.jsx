@@ -157,7 +157,7 @@ export default function HowItWorks() {
           variants={fadeUp}
           className="mt-6 font-serif text-[36px] font-bold leading-[1.1] text-ink sm:text-[52px]"
         >
-          How RecipeAI works
+          How LeanMenu works
         </motion.h1>
         <motion.p
           variants={fadeUp}

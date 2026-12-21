@@ -44,10 +44,10 @@ export const env = {
     return (process.env.GEMINI_API_KEY ?? '').trim();
   },
   get geminiModels() {
-    return list(process.env.GEMINI_MODELS, 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite');
+    return list(process.env.GEMINI_MODELS, 'gemini-3.8-flash,gemini-3.5-flash-lite');
   },
   get geminiVisionModels() {
-    return list(process.env.GEMINI_VISION_MODELS, process.env.GEMINI_MODELS || 'gemini-3.8-flash,gemini-3.6-flash,gemini-3.5-flash-lite');
+    return list(process.env.GEMINI_VISION_MODELS, process.env.GEMINI_MODELS || 'gemini-3.8-flash,gemini-3.5-flash-lite');
   },
   get geminiImageModels() {
     return list(process.env.GEMINI_IMAGE_MODELS, 'gemini-3.1-flash-image');
@@ -58,8 +58,13 @@ export const env = {
   get nvidiaBaseUrl() {
     return (process.env.NVIDIA_BASE_URL || 'https://integrate.api.nvidia.com/v1').replace(/\/$/, '');
   },
+  get nemotronModels() {
+    const defaults = ['nvidia/nemotron-3.5-super-vl-120b-a12b', 'nvidia/nemotron-3.5-lightning-30b-a3b'];
+    const configured = list(process.env.NEMOTRON_MODEL, '');
+    return [...new Set([...configured, ...defaults])];
+  },
   get nemotronModel() {
-    return process.env.NEMOTRON_MODEL || 'nvidia/nemotron-3-super-120b-a12b';
+    return this.nemotronModels[0];
   },
   get aiTimeoutMs() {
     return int(process.env.AI_TIMEOUT_MS, 60000, 5000, 180000);

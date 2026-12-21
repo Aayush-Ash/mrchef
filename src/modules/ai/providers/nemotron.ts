@@ -1,7 +1,7 @@
 /**
  * NVIDIA Nemotron through NVIDIA's OpenAI-compatible endpoint
  * (integrate.api.nvidia.com/v1/chat/completions). Optional alternate provider.
- * Model id from NEMOTRON_MODEL; list available ids with GET /v1/models.
+ * Model id(s) from NEMOTRON_MODEL; list available ids with GET /v1/models.
  */
 import 'server-only';
 import { env } from '@/lib/env';
@@ -18,27 +18,40 @@ interface ChatResponse {
   detail?: string;
 }
 
+const RETRY_NEXT_MODEL = new Set([404, 410, 429, 500, 502, 503, 504]);
+
 export class NemotronProvider implements AIProvider {
   readonly name = 'nemotron' as const;
   readonly supportsVision = false;
+  private readonly models: string[];
+  private preferred = 0;
   /** Set after the endpoint rejects response_format for this model. */
   private noResponseFormat = false;
 
   constructor(
     private readonly key = env.nvidiaKey,
-    readonly model = env.nemotronModel,
+    modelOrModels: string | string[] = env.nemotronModels,
     private readonly baseUrl = env.nvidiaBaseUrl,
     private readonly timeoutMs = env.aiTimeoutMs,
   ) {
     if (!key) throw new ProviderError('nemotron', 'NVIDIA_API_KEY is not set.', null, false);
+    this.models = Array.isArray(modelOrModels) ? modelOrModels : [modelOrModels];
   }
 
-  private async chat(messages: { role: string; content: string }[], opts: { json?: object | true; maxTokens?: number; timeoutMs?: number }) {
+  get model() {
+    return this.models[this.preferred] ?? this.models[0];
+  }
+
+  private async chatOne(
+    model: string,
+    messages: { role: string; content: string }[],
+    opts: { json?: object | true; maxTokens?: number; timeoutMs?: number },
+  ) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), opts.timeoutMs ?? this.timeoutMs);
     const started = Date.now();
     const body: Record<string, unknown> = {
-      model: this.model,
+      model,
       messages,
       temperature: 0.4,
       top_p: 0.95,
@@ -78,7 +91,7 @@ export class NemotronProvider implements AIProvider {
         throw new ProviderError('nemotron', msg, res.status, res.status === 429 || res.status >= 500);
       }
       const content = data.choices?.[0]?.message?.content ?? '';
-      return { content, data, latencyMs: Date.now() - started };
+      return { content, data, model, latencyMs: Date.now() - started };
     } catch (err) {
       if (err instanceof ProviderError) throw err;
       const aborted = (err as Error)?.name === 'AbortError';
@@ -88,9 +101,26 @@ export class NemotronProvider implements AIProvider {
     }
   }
 
+  private async chat(messages: { role: string; content: string }[], opts: { json?: object | true; maxTokens?: number; timeoutMs?: number }) {
+    const order = [...this.models.slice(this.preferred), ...this.models.slice(0, this.preferred)];
+    let last: ProviderError | null = null;
+    for (const model of order) {
+      try {
+        const result = await this.chatOne(model, messages, opts);
+        this.preferred = this.models.indexOf(model);
+        return result;
+      } catch (err) {
+        last = err instanceof ProviderError ? err : new ProviderError('nemotron', String(err), null, true);
+        const retired = /end of life|no longer available|not found|deprecated/i.test(last.message);
+        if (!(last.status === null || RETRY_NEXT_MODEL.has(last.status) || retired)) throw last;
+      }
+    }
+    throw last ?? new ProviderError('nemotron', 'No Nemotron model is configured.', null, false);
+  }
+
   async generateJson(input: JsonTaskInput): Promise<JsonTaskOutput> {
     if (input.image) throw new ProviderError('nemotron', 'This Nemotron model does not read images.', null, false);
-    const { content, data, latencyMs } = await this.chat(
+    const { content, data, model, latencyMs } = await this.chat(
       [
         { role: 'system', content: `${input.system}\nReturn only one JSON object. No markdown, no explanations.` },
         { role: 'user', content: input.prompt },
@@ -106,7 +136,7 @@ export class NemotronProvider implements AIProvider {
     return {
       data: parsed,
       provider: 'nemotron',
-      model: this.model,
+      model,
       latencyMs,
       inputTokens: data.usage?.prompt_tokens,
       outputTokens: data.usage?.completion_tokens,

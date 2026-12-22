@@ -73,7 +73,8 @@ export class RecipeOrchestrator {
       }
       if (!best || v.softProblems.length < best.v.softProblems.length) best = { v, provider: out.provider, model: out.model, attempt };
       await recordUsage(this.store, this.userId, { ...usage, ok: true, outcome: v.softProblems.length ? `accepted with ${v.softProblems.length} soft issues` : 'passed' });
-      if (!v.softProblems.length) break;
+      // Return immediately once schema + allergy/diet checks pass and nutrition is available with minor/no soft notes.
+      if (v.nutrition.method !== 'unavailable' && v.softProblems.length <= 2) break;
       feedback = v.softProblems.join(' ');
     }
 

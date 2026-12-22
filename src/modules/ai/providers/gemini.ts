@@ -71,17 +71,20 @@ export class GeminiProvider implements AIProvider {
   private async run(makeBody: (plain: boolean) => object, timeoutMs: number) {
     const order = [...this.models.slice(this.preferred), ...this.models.slice(0, this.preferred)];
     let last: ProviderError | null = null;
-    for (const model of order) {
+    for (let idx = 0; idx < order.length; idx++) {
+      const model = order[idx];
+      const hasNext = idx < order.length - 1;
+      const callTimeout = hasNext ? Math.min(timeoutMs, 25000) : timeoutMs;
       const started = Date.now();
       try {
         let data: GeminiResponse;
         try {
-          data = await this.call(model, makeBody(this.plainJsonMode), timeoutMs);
+          data = await this.call(model, makeBody(this.plainJsonMode), callTimeout);
         } catch (err) {
           // Older models reject responseJsonSchema / thinkingLevel with a 400: retry once in plain JSON mode.
           if (err instanceof ProviderError && err.status === 400 && !this.plainJsonMode && /schema|thinking|field|unknown name|invalid json payload/i.test(err.message)) {
             this.plainJsonMode = true;
-            data = await this.call(model, makeBody(true), timeoutMs);
+            data = await this.call(model, makeBody(true), callTimeout);
           } else throw err;
         }
         this.preferred = this.models.indexOf(model);

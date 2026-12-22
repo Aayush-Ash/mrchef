@@ -32,12 +32,21 @@ export async function apiFetch<T = unknown>(
         credentials: 'same-origin',
         cache: 'no-store',
       });
+      if (res.status === 413) {
+        return { success: false, status: 413, error: 'That upload is too large. Please try a smaller photo.' };
+      }
       const data = (await res.json().catch(() => ({}))) as ApiResult<T>;
       if (res.ok) return { ...data, success: data.success ?? true, status: res.status };
       if (res.status < 500) return { ...data, success: false, status: res.status, error: data.error || `Request failed (${res.status}).` };
       lastError = data.error || `Server error (${res.status}).`;
     } catch (err) {
-      lastError = (err as Error).name === 'AbortError' ? 'The server took too long to respond.' : 'Could not reach the server.';
+      if ((err as Error).name === 'AbortError') {
+        lastError = 'The server took too long to respond.';
+      } else if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+        lastError = 'You appear to be offline. Check your internet connection.';
+      } else {
+        lastError = 'Could not reach the server. Check your connection or try refreshing the page.';
+      }
     } finally {
       clearTimeout(timer);
     }

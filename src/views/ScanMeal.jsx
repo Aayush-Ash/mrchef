@@ -44,17 +44,57 @@ const TIPS = [
   { icon: ShieldCheck, title: 'Minimal background', text: 'Avoid clutter so we can focus on your meal.' },
 ];
 
+const MAX_IMAGE_DIM = 1280;
+
 function fileToBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
     reader.onload = () => {
-      const result = reader.result;
-      const base64 = result.slice(result.indexOf(',') + 1);
-      resolve(base64);
+      const result = String(reader.result || '');
+      resolve({
+        base64: result.slice(result.indexOf(',') + 1),
+        mimeType: file.type || 'image/jpeg',
+      });
     };
     reader.onerror = reject;
     reader.readAsDataURL(file);
   });
+}
+
+/** Resize/compress large photos client-side so uploads stay well under Vercel's 4.5 MB limit. */
+async function prepareScanImage(file) {
+  if (typeof window === 'undefined' || !file.type.startsWith('image/')) {
+    return fileToBase64(file);
+  }
+  const objectUrl = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const el = new Image();
+      el.onload = () => resolve(el);
+      el.onerror = reject;
+      el.src = objectUrl;
+    });
+    const maxSide = Math.max(img.naturalWidth || 0, img.naturalHeight || 0);
+    if (!maxSide || (maxSide <= MAX_IMAGE_DIM && file.size <= 1_500_000)) {
+      return fileToBase64(file);
+    }
+    const scale = Math.min(1, MAX_IMAGE_DIM / maxSide);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(img.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(img.naturalHeight * scale));
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return fileToBase64(file);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    const dataUrl = canvas.toDataURL('image/jpeg', 0.82);
+    return {
+      base64: dataUrl.slice(dataUrl.indexOf(',') + 1),
+      mimeType: 'image/jpeg',
+    };
+  } catch {
+    return fileToBase64(file);
+  } finally {
+    URL.revokeObjectURL(objectUrl);
+  }
 }
 
 
@@ -88,11 +128,11 @@ export default function ScanMeal() {
     setError('');
 
     try {
-      const base64 = await fileToBase64(file);
+      const { base64, mimeType } = await prepareScanImage(file);
       const data = await apiFetch('/api/scan', {
         method: 'POST',
         timeoutMs: 60000,
-        body: { image: base64, mimeType: file.type },
+        body: { image: base64, mimeType },
       });
 
       if (data.success && data.data) {
